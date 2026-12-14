@@ -7,9 +7,10 @@ import './icons';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'flag-icon-css/css/flag-icons.min.css';
 import './i18n';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Container } from 'react-bootstrap';
 import { BrowserRouter as Router } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import AppRoutes from './routes/AppRoutes';
 
 import './App.css';
@@ -25,10 +26,17 @@ import { colorRootElement } from './utils/colorRootElement';
 function App() {
 
   const { theme } = useTheme();
+  const { i18n } = useTranslation();
+  const language = i18n.resolvedLanguage || i18n.language;
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   colorRootElement(theme);
 
   return (
-    <Container id={theme}>
+    <Container id={theme} lang={language}>
       <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AuthProvider>
           <ProfileSettingsProvider>

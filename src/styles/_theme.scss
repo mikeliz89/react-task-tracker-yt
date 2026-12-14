@@ -629,6 +629,16 @@
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
 }
 
+#dark .localized-date-calendar {
+    color: rgba(235, 242, 255, 0.96);
+    background: #202b40;
+    border-color: rgba(130, 162, 221, 0.42);
+}
+
+#dark .localized-date-calendar-weekday {
+    color: rgba(192, 208, 237, 0.88);
+}
+
 #dark .header-notification-title {
     color: rgba(211, 225, 250, 0.92);
 }

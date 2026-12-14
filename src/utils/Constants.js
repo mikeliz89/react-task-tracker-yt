@@ -154,6 +154,7 @@ export const ICONS = {
     BLENDER: 'blender',
     BELL: 'bell',
     BOOK: 'book',
+    CALENDAR: 'calendar-days',
     BREAD_SLICE: 'bread-slice',
     BURN: 'burn',
     CAMPGROUND: 'campground',
