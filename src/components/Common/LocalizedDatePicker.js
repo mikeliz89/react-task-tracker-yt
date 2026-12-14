@@ -78,6 +78,12 @@ export default function LocalizedDatePicker({ id, value, onChange, label, placeh
         setIsOpen(false);
     };
 
+    const selectTodayAndShowIt = () => {
+        const today = new Date();
+        setVisibleMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+        onChange(toDateValue(today));
+    };
+
     return (
         <div
             className='localized-date-picker'
@@ -151,7 +157,7 @@ export default function LocalizedDatePicker({ id, value, onChange, label, placeh
                             );
                         })}
                     </div>
-                    <button type='button' className='btn btn-sm btn-link localized-date-calendar-today' onClick={() => selectDate(new Date())}>
+                    <button type='button' className='btn btn-sm btn-link localized-date-calendar-today' onClick={selectTodayAndShowIt}>
                         {t('calendar_today')}
                     </button>
                 </div>

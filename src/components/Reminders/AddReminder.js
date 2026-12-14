@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { TRANSLATION, DB } from '../../utils/Constants';
 import { useAuth } from '../../contexts/AuthContext';
 import Button from '../Buttons/Button';
+import LocalizedDatePicker from '../Common/LocalizedDatePicker';
 import useFetchById from '../Hooks/useFetchById';
 
 export default function AddReminder({ reminderID, onSave, onClose, showLabels = true }) {
@@ -69,10 +70,11 @@ export default function AddReminder({ reminderID, onSave, onClose, showLabels = 
 
             <Form.Group className='mb-3' controlId='addReminderForm-Date'>
                 {showLabels && <Form.Label>{t('date')}</Form.Label>}
-                <Form.Control
-                    type='date'
+                <LocalizedDatePicker
+                    id='addReminderForm-Date'
+                    label={t('date')}
                     value={date}
-                    onChange={(e) => setDate(e.target.value)}
+                    onChange={setDate}
                 />
             </Form.Group>
 
