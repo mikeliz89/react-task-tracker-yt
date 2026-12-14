@@ -1,5 +1,45 @@
 /* Dashboard styles */
 
+.header-quick-actions-wrap {
+    display: inline-flex;
+    align-items: center;
+}
+
+.dashboard-quick-actions-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: steelblue;
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-quick-actions-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.24);
+}
+
+.dashboard-quick-actions-toggle:focus-visible,
+.dashboard-quick-action:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+.dashboard-quick-actions-toggle svg {
+    transition: transform 160ms ease;
+}
+
+.dashboard-quick-actions-toggle.is-open svg {
+    transform: rotate(45deg);
+}
+
 .dashboard-header {
     display: flex;
     flex-direction: column;
