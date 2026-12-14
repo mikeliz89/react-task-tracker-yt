@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
+import appIcon from './icon-192.png';
 import { useTheme } from '../../contexts/ThemeContext';
 import { /* ICONS, */ COLORS, THEMES } from '../../utils/Constants';
 //import Icon from '../Icon';
@@ -30,7 +31,7 @@ export default function Logo() {
         >
             <img
                 className='app-header-icon'
-                src={`${process.env.PUBLIC_URL}/icons/icon-192.png`}
+                src={appIcon}
                 alt=''
                 aria-hidden='true'
             />
