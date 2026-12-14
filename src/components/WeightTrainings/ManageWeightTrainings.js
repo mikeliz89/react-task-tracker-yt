@@ -87,7 +87,7 @@ function MovementCard({ movement, t, tCommon }) {
     const sortedLifts = [...lifts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     return (
-        <Card className='mb-3'>
+        <Card className='mb-3 weight-training-card'>
             <Card.Body>
                 <Alert message={message} showMessage={showMessage} error={error} showError={showError} onClose={clearMessages} />
                 <div className='d-flex justify-content-between align-items-center mb-3'>
@@ -104,7 +104,7 @@ function MovementCard({ movement, t, tCommon }) {
                         disableStyle={true}
                     />
                 </div>
-                <Form onSubmit={addLift} className='mb-3'>
+                <Form onSubmit={addLift} className='mb-3 weight-training-lift-form'>
                     <Row className='align-items-end'>
                         <Col sm={4} className='mb-2'>
                             <Form.Label htmlFor={`weight-training-weight-${movement.id}`}>{t('max_weight')} (kg)</Form.Label>
@@ -127,7 +127,7 @@ function MovementCard({ movement, t, tCommon }) {
                 {sortedLifts.length === 0 ? (
                     <p className='mb-0 text-muted'>{t('no_lifts')}</p>
                 ) : (
-                    <ul className='list-group'>
+                    <ul className='list-group weight-training-lift-list'>
                         {sortedLifts.map((lift) => (
                             <li key={lift.id} className='list-group-item d-flex justify-content-between align-items-center'>
                                 <span>{lift.weight} kg - {new Intl.DateTimeFormat(i18n.language).format(new Date(`${lift.date}T00:00:00`))}</span>
