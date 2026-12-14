@@ -123,7 +123,7 @@ export default function Dashboard() {
         },
         weightTraining: {
             link: NAVIGATION.MANAGE_WEIGHT_TRAININGS,
-            imageName: 'exercises.png',
+            imageName: 'weight-training.png',
             text: t('weight_training'),
             iconName: ICONS.DUMBBELL,
             color: '#ef7c1a',
