@@ -6,6 +6,7 @@ import { subscribeToFirebaseById } from '../../datatier/datatier';
 import { TRANSLATION, DB } from '../../utils/Constants';
 import { getCurrentDate } from '../../utils/DateTimeUtils';
 import Button from '../Buttons/Button';
+import LocalizedDatePicker from '../Common/LocalizedDatePicker';
 import FormTitle from '../Site/FormTitle';
 
 export default function AddFueling({ carId, ID, onClose, onSave, showLabels = true }) {
@@ -83,19 +84,21 @@ export default function AddFueling({ carId, ID, onClose, onSave, showLabels = tr
             <Form onSubmit={onSubmit}>
                 <Form.Group className="mb-3" controlId="addFuelingForm-CreatedDate">
                     {showLabels && <Form.Label>{t('created_date')}</Form.Label>}
-                    <Form.Control
-                        autoComplete="off"
-                        type='date'
+                    <LocalizedDatePicker
+                        id='addFuelingForm-CreatedDate'
+                        label={t('created_date')}
                         value={createdDateForInput}
-                        disabled
+                        disabled={true}
                     />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="addFuelingForm-FuelingDate">
                     {showLabels && <Form.Label>{t('fueling_date')}</Form.Label>}
-                    <Form.Control
-                        autoComplete="off"
-                        type='date' placeholder={t('fueling_date')}
-                        value={fuelingDate} onChange={(e) => setFuelingDate(e.target.value)} />
+                    <LocalizedDatePicker
+                        id='addFuelingForm-FuelingDate'
+                        label={t('fueling_date')}
+                        value={fuelingDate}
+                        onChange={setFuelingDate}
+                    />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="addFuelingForm-LiterAmount">
                     {showLabels && <Form.Label>{t('liter_amount')}</Form.Label>}

@@ -121,6 +121,14 @@ export default function Dashboard() {
             color: '#ef7c1a',
             textcolor: COLORS.BLACK
         },
+        weightTraining: {
+            link: NAVIGATION.MANAGE_WEIGHT_TRAININGS,
+            imageName: 'weight-training.png',
+            text: t('weight_training'),
+            iconName: ICONS.DUMBBELL,
+            color: '#ef7c1a',
+            textcolor: COLORS.BLACK
+        },
         bmi: {
             link: NAVIGATION.BMICALCULATOR,
             imageName: 'calculator.png',
@@ -336,7 +344,7 @@ export default function Dashboard() {
             sections: [
                 {
                     title: t('section_exercise'),
-                    items: [dashboardItems.exercises]
+                    items: [dashboardItems.exercises, dashboardItems.weightTraining]
                 },
                 {
                     title: t('section_body_metrics'),

@@ -14,6 +14,10 @@
     --detailspage-meta-row-color: rgba(0, 0, 0, 0.54);
 }
 
+#light .header-notification-button.dashboard-quick-actions-toggle {
+    color: #fff;
+}
+
 #light .content-card,
 #colorful .content-card {
     background: var(--light-surface);
@@ -400,6 +404,29 @@
     background-color: dimgrey;
 }
 
+#dark .weight-training-card {
+    color: rgba(235, 242, 255, 0.96);
+    background: linear-gradient(160deg, rgba(35, 46, 67, 0.98), rgba(24, 33, 49, 0.98));
+    border-color: rgba(130, 162, 221, 0.38);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+#dark .weight-training-card > .card-body {
+    color: rgba(235, 242, 255, 0.96);
+    background: transparent;
+}
+
+#dark .weight-training-card .card-title,
+#dark .weight-training-card .form-label {
+    color: rgba(235, 242, 255, 0.96);
+}
+
+#dark .weight-training-lift-list .list-group-item {
+    color: rgba(226, 236, 255, 0.94);
+    background: rgba(16, 23, 36, 0.78);
+    border-color: rgba(130, 162, 221, 0.25);
+}
+
 #dark .detailspage-page {
     background: rgba(28, 34, 46, 0.9);
     border: 1px solid var(--color-white-08);
@@ -623,6 +650,16 @@
     border-color: rgba(130, 162, 221, 0.42);
     background: linear-gradient(180deg, rgba(34, 45, 67, 0.98), rgba(24, 33, 49, 0.98));
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+#dark .localized-date-calendar {
+    color: rgba(235, 242, 255, 0.96);
+    background: #202b40;
+    border-color: rgba(130, 162, 221, 0.42);
+}
+
+#dark .localized-date-calendar-weekday {
+    color: rgba(192, 208, 237, 0.88);
 }
 
 #dark .header-notification-title {

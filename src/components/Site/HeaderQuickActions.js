@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '../../contexts/AuthContext';
-import { ICONS, TRANSLATION, VARIANTS } from '../../utils/Constants';
+import { useTheme } from '../../contexts/ThemeContext';
+import { COLORS, ICONS, THEMES, TRANSLATION, VARIANTS } from '../../utils/Constants';
 import Alert from '../Alert';
 import Icon from '../Icon';
 import QuickWeightEntryModal from '../Dashboard/QuickWeightEntryModal';
 
 export default function HeaderQuickActions() {
     const { currentUser } = useAuth();
+    const { theme } = useTheme();
     const { t: tCommon } = useTranslation(TRANSLATION.COMMON, { keyPrefix: TRANSLATION.COMMON });
     const { t: tDashboard } = useTranslation(TRANSLATION.DASHBOARD, { keyPrefix: TRANSLATION.DASHBOARD_BUTTONS });
     const { t: tBmi } = useTranslation(TRANSLATION.TRANSLATION, { keyPrefix: TRANSLATION.BMICALCULATOR });
@@ -44,7 +46,7 @@ export default function HeaderQuickActions() {
                     aria-controls='header-quick-actions-panel'
                     onClick={() => setShowQuickActions((isOpen) => !isOpen)}
                 >
-                    <Icon name={ICONS.PLUS} />
+                    <Icon name={ICONS.PLUS} color={theme === THEMES.LIGHT ? COLORS.WHITE : COLORS.GRAY} />
                 </button>
 
                 {showQuickActions && (

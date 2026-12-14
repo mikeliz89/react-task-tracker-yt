@@ -8,12 +8,12 @@ const userRef = (path) => ref(db, userDatabasePath(path, auth.currentUser?.uid))
 
 export const removeFromFirebaseById = async (path, id) => {
     const dbref = userRef(`${path}/${id}`);
-    remove(dbref)
+    return remove(dbref);
 }
 
 export const removeFromFirebaseByIdAndSubId = async (path, mainID, subID) => {
     const dbref = userRef(`${path}/${mainID}/${subID}`);
-    remove(dbref);
+    return remove(dbref);
 }
 
 export const removeFromFirebaseChild = async (path, id) => {

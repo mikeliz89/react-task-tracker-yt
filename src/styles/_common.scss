@@ -30,10 +30,23 @@ p {
     height: 85px;
 }
 
+.app-header-icon {
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+    border-radius: 0.4rem;
+}
+
 @media screen and (max-width: 765px) {
     #logo {
         width: 190px;
         height: 50px;
+    }
+
+    .app-header-icon {
+        width: 2.25rem;
+        height: 2.25rem;
     }
 
     body {
@@ -169,6 +182,111 @@ header {
     background: #ffffff;
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
     z-index: 1080;
+}
+
+.localized-date-picker {
+    position: relative;
+}
+
+.localized-date-picker-field {
+    font-weight: 400;
+}
+
+.weight-training-lift-form .form-control {
+    margin: 0;
+}
+
+.weight-training-movement-form .form-control {
+    margin: 0;
+}
+
+.localized-date-picker .input-group {
+    align-items: center;
+}
+
+.localized-date-picker .localized-date-picker-field,
+.localized-date-picker .localized-date-picker-toggle {
+    margin: 0;
+}
+
+.localized-date-picker-toggle {
+    height: calc(1.5em + 0.75rem + 2px);
+    min-height: calc(1.5em + 0.75rem + 2px);
+    max-height: calc(1.5em + 0.75rem + 2px);
+    align-self: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
+}
+
+.localized-date-calendar {
+    position: absolute;
+    z-index: 1080;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    width: min(20rem, calc(100vw - 2rem));
+    padding: 0.75rem;
+    color: #212529;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.18);
+}
+
+.localized-date-calendar-header {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr 2.25rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.localized-date-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.15rem;
+}
+
+.localized-date-calendar-weekday {
+    padding: 0.25rem 0;
+    color: #5c6670;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.localized-date-calendar-day {
+    min-width: 0;
+    padding: 0.35rem 0.1rem;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.3rem;
+}
+
+.localized-date-calendar-day:hover,
+.localized-date-calendar-day:focus-visible {
+    background: rgba(70, 130, 180, 0.14);
+    border-color: steelblue;
+    outline: none;
+}
+
+.localized-date-calendar-day.is-selected {
+    color: #fff;
+    background: steelblue;
+}
+
+.localized-date-calendar-day.is-today:not(.is-selected) {
+    border-color: steelblue;
+    font-weight: 700;
+}
+
+.localized-date-calendar-today {
+    display: block;
+    margin: 0.4rem auto 0;
 }
 
 .header-notification-title {

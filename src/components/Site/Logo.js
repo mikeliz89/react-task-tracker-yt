@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
+import appIcon from './icon-192.png';
 import { useTheme } from '../../contexts/ThemeContext';
 import { /* ICONS, */ COLORS, THEMES } from '../../utils/Constants';
 //import Icon from '../Icon';
@@ -28,7 +29,12 @@ export default function Logo() {
                 color: activeLogoColor
             }}
         >
-            {/* <Icon name={ICONS.LIST_ALT} color={activeLogoColor} fontSize="1.8rem" /> */}
+            <img
+                className='app-header-icon'
+                src={appIcon}
+                alt=''
+                aria-hidden='true'
+            />
             <div>
                 <div style={{ fontSize: '1.9rem', fontWeight: '700', color: activeLogoColor }}>LifeSaver</div>
                 <div style={{ fontSize: '1rem', fontWeight: '400', color: activeLogoColor, marginLeft: '0.3rem' }}>App</div>

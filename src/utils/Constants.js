@@ -35,6 +35,8 @@ export const LIST_VIEW = {
 
 export const DB = {
     WELLBEING_GOALS: '/wellbeing-goals',
+    WEIGHT_TRAINING_EXERCISES: '/weight-training-exercises',
+    WEIGHT_TRAINING_LIFTS: '/weight-training-lifts',
     BACKPACKING_GEAR_MAINTENANCE_INSTRUCTIONS: '/backpacking-gear-maintenance-instructions',
     BACKPACKING_GEAR: '/backpacking-gear',
     BACKPACKING_GEAR_COMMENTS: '/backpacking-gear-comments',
@@ -152,6 +154,7 @@ export const ICONS = {
     BLENDER: 'blender',
     BELL: 'bell',
     BOOK: 'book',
+    CALENDAR: 'calendar-days',
     BREAD_SLICE: 'bread-slice',
     BURN: 'burn',
     CAMPGROUND: 'campground',
@@ -209,6 +212,7 @@ export const NAVIGATION = {
     ABOUT: '/about',
     BMICALCULATOR: '/bmicalculator',
     MANAGE_WELLBEING_GOALS: '/managewellbeinggoals',
+    MANAGE_WEIGHT_TRAININGS: '/manageweighttraninings',
     CAR: '/car',
     DRINK: '/drink',
     DRINKINGPRODUCT: '/drinkingproduct',
