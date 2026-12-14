@@ -28,7 +28,12 @@ export default function Logo() {
                 color: activeLogoColor
             }}
         >
-            {/* <Icon name={ICONS.LIST_ALT} color={activeLogoColor} fontSize="1.8rem" /> */}
+            <img
+                className='app-header-icon'
+                src={`${process.env.PUBLIC_URL}/icons/icon-192.png`}
+                alt=''
+                aria-hidden='true'
+            />
             <div>
                 <div style={{ fontSize: '1.9rem', fontWeight: '700', color: activeLogoColor }}>LifeSaver</div>
                 <div style={{ fontSize: '1rem', fontWeight: '400', color: activeLogoColor, marginLeft: '0.3rem' }}>App</div>
