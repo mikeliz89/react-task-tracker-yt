@@ -380,6 +380,10 @@
     },
     "weighttrainings": {
         "title": "Painoharjoittelu",
+        "download_csv": "Lataa CSV",
+        "csv_movement_name": "Liikkeen nimi",
+        "csv_max_weight": "Maksimipaino (kg)",
+        "csv_date": "Pvm",
         "movement_name": "Liikkeen nimi",
         "movement_placeholder": "Esim. maastaveto",
         "add_movement": "Lisää liike",

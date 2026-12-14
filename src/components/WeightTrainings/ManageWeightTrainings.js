@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ButtonGroup, Card, Col, Form, Row } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 
@@ -23,7 +23,17 @@ import { getCurrentDate, getCurrentDateAsJson } from '../../utils/DateTimeUtils'
 import { DB, ICONS, TRANSLATION } from '../../utils/Constants';
 import { useAlert } from '../Hooks/useAlert';
 
-function MovementCard({ movement, t, tCommon }) {
+const escapeCsvValue = (value) => {
+    const text = String(value ?? '');
+    return /[;"\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+const formatCsvDate = (value) => {
+    const [year, month, day] = String(value || '').split('-');
+    return year && month && day ? `${day}.${month}.${year}` : value;
+};
+
+function MovementCard({ movement, t, tCommon, onLiftsChange }) {
     const { currentUser } = useAuth();
     const { i18n } = useTranslation();
     const [lifts, setLifts] = useState([]);
@@ -34,11 +44,19 @@ function MovementCard({ movement, t, tCommon }) {
     useEffect(() => {
         if (!currentUser?.uid) {
             setLifts([]);
+            onLiftsChange(movement.id, []);
             return undefined;
         }
 
-        return subscribeToFirebaseChildAsArray(DB.WEIGHT_TRAINING_LIFTS, movement.id, setLifts);
-    }, [currentUser?.uid, movement.id]);
+        const unsubscribe = subscribeToFirebaseChildAsArray(DB.WEIGHT_TRAINING_LIFTS, movement.id, (items) => {
+            setLifts(items);
+            onLiftsChange(movement.id, items);
+        });
+        return () => {
+            unsubscribe();
+            onLiftsChange(movement.id, []);
+        };
+    }, [currentUser?.uid, movement.id, onLiftsChange]);
 
     const addLift = async (event) => {
         event.preventDefault();
@@ -158,9 +176,46 @@ export default function ManageWeightTrainings() {
     const { t: tCommon } = useTranslation(TRANSLATION.COMMON, { keyPrefix: TRANSLATION.COMMON });
     const { currentUser } = useAuth();
     const [movements, setMovements] = useState([]);
+    const [liftsByMovement, setLiftsByMovement] = useState({});
     const [movementName, setMovementName] = useState('');
     const [loading, setLoading] = useState(true);
     const { message, showMessage, error, showError, clearMessages, showSuccess, showFailure } = useAlert();
+
+    const updateMovementLifts = useCallback((movementId, items) => {
+        setLiftsByMovement((current) => {
+            const next = { ...current };
+            if (items.length === 0) {
+                delete next[movementId];
+            } else {
+                next[movementId] = items;
+            }
+            return next;
+        });
+    }, []);
+
+    const downloadCsv = () => {
+        const rows = movements.flatMap((movement) => (
+            (liftsByMovement[movement.id] || []).map((lift) => [
+                movement.name,
+                Number(lift.weight).toLocaleString('fi-FI', { useGrouping: false, maximumFractionDigits: 2 }),
+                formatCsvDate(lift.date)
+            ])
+        ));
+        const csvRows = [
+            [t('csv_movement_name'), t('csv_max_weight'), t('csv_date')],
+            ...rows
+        ].map((row) => `${row.map(escapeCsvValue).join(';')};`);
+        const csv = `\uFEFF${csvRows.join('\r\n')}`;
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'weight-training.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    };
 
     useEffect(() => {
         if (!currentUser?.uid) {
@@ -201,7 +256,10 @@ export default function ManageWeightTrainings() {
     return (
         <PageContentWrapper>
             <PageTitle title={t('title')} iconName={ICONS.DUMBBELL} />
-            <Row className='mb-3'><ButtonGroup><GoBackButton /></ButtonGroup></Row>
+            <Row className='mb-3'><ButtonGroup>
+                <GoBackButton />
+                <Button type='button' className='btn btn-outline-primary' text={t('download_csv')} onClick={downloadCsv} disabled={Object.values(liftsByMovement).every((items) => items.length === 0)} disableStyle={true} />
+            </ButtonGroup></Row>
             <Alert message={message} showMessage={showMessage} error={error} showError={showError} onClose={clearMessages} />
             <Form onSubmit={addMovement} className='mb-4 weight-training-movement-form'>
                 <Row className='align-items-end'>
@@ -217,7 +275,7 @@ export default function ManageWeightTrainings() {
             {loading ? <p>{tCommon('loading')}</p> : movements.length === 0 ? (
                 <p>{t('no_movements')}</p>
             ) : movements.map((movement) => (
-                <MovementCard key={movement.id} movement={movement} t={t} tCommon={tCommon} />
+                <MovementCard key={movement.id} movement={movement} t={t} tCommon={tCommon} onLiftsChange={updateMovementLifts} />
             ))}
         </PageContentWrapper>
     );

@@ -367,6 +367,10 @@
   },
   "weighttrainings": {
     "title": "Weight training",
+    "download_csv": "Download CSV",
+    "csv_movement_name": "Movement name",
+    "csv_max_weight": "Max weight (kg)",
+    "csv_date": "Date",
     "movement_name": "Movement name",
     "movement_placeholder": "E.g. deadlift",
     "add_movement": "Add movement",
