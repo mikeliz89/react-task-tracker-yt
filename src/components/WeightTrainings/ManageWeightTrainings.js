@@ -199,7 +199,7 @@ export default function ManageWeightTrainings() {
             <PageTitle title={t('title')} iconName={ICONS.DUMBBELL} />
             <Row className='mb-3'><ButtonGroup><GoBackButton /></ButtonGroup></Row>
             <Alert message={message} showMessage={showMessage} error={error} showError={showError} onClose={clearMessages} />
-            <Form onSubmit={addMovement} className='mb-4'>
+            <Form onSubmit={addMovement} className='mb-4 weight-training-movement-form'>
                 <Row className='align-items-end'>
                     <Col sm={8} className='mb-2'>
                         <Form.Label htmlFor='weight-training-movement-name'>{t('movement_name')}</Form.Label>
