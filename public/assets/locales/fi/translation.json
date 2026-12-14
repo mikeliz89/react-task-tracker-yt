@@ -374,6 +374,22 @@
         "title_walking": "Kävely",
         "title_skiing": "Hiihto"
     },
+    "weighttrainings": {
+        "title": "Painoharjoittelu",
+        "movement_name": "Liikkeen nimi",
+        "movement_placeholder": "Esim. maastaveto",
+        "add_movement": "Lisää liike",
+        "add_lift": "Lisää maksimipaino",
+        "max_weight": "Maksimipaino",
+        "date": "Päivämäärä",
+        "no_movements": "Ei liikkeitä vielä",
+        "no_lifts": "Ei maksimipainomerkintöjä vielä",
+        "validation_movement_required": "Anna liikkeelle nimi",
+        "validation_lift_required": "Anna kelvollinen paino ja päivämäärä",
+        "movement_deleted": "Liike ja sen merkinnät poistettu",
+        "lift_added": "Maksimipaino lisätty",
+        "lift_deleted": "Maksimipaino poistettu"
+    },
     "wellbeinggoals": {
         "title": "Hyvinvointitavoitteet",
         "goal": "Tavoite",

@@ -70,6 +70,7 @@ import TrackDetails from '../components/DiscGolf/TrackDetails';
 import TravelHome from '../components/Travel/TravelHome';
 import WeightHistory from '../components/BmiCalculator/WeightHistory';
 import ManageWellbeingGoals from '../components/WellbeingGoals/ManageWellbeingGoals';
+import ManageWeightTrainings from '../components/WeightTrainings/ManageWeightTrainings';
 import HousingHome from '../components/Housing/HousingHome';
 
 const AppRoutes = () => (
@@ -110,6 +111,7 @@ const AppRoutes = () => (
     {/* BMI */}
     {/* Wellbeing goals */}
     <Route path={NAVIGATION.MANAGE_WELLBEING_GOALS} element={<PrivateRoute><ManageWellbeingGoals /></PrivateRoute>} />
+    <Route path={NAVIGATION.MANAGE_WEIGHT_TRAININGS} element={<PrivateRoute><ManageWeightTrainings /></PrivateRoute>} />
     {/* Wellbeing goals */}
     {/* TaskLists */}
     <Route path={NAVIGATION.MANAGE_TASKLISTS} element={<PrivateRoute><ManageTaskLists /></PrivateRoute>} />

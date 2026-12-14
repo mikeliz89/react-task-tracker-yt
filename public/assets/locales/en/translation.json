@@ -361,6 +361,22 @@
     "no_movements_to_show": "No movements",
     "please_add_exercise_name": "Please provide a name for the exercise"
   },
+  "weighttrainings": {
+    "title": "Weight training",
+    "movement_name": "Movement name",
+    "movement_placeholder": "E.g. deadlift",
+    "add_movement": "Add movement",
+    "add_lift": "Add max lift",
+    "max_weight": "Max weight",
+    "date": "Date",
+    "no_movements": "No movements yet",
+    "no_lifts": "No max lift entries yet",
+    "validation_movement_required": "Please provide a movement name",
+    "validation_lift_required": "Please provide a valid weight and date",
+    "movement_deleted": "Movement and its entries deleted",
+    "lift_added": "Max lift added",
+    "lift_deleted": "Max lift deleted"
+  },
   "wellbeinggoals": {
     "title": "Wellbeing Goals",
     "goal": "Goal",
