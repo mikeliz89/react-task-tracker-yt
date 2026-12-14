@@ -1,5 +1,14 @@
 {
   "rules": {
+    "onlineUsers": {
+      ".read": "auth != null && auth.token.superadmin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.superadmin === true)",
+        "$connectionId": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
     "users": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

@@ -34,6 +34,7 @@ export const LIST_VIEW = {
 }
 
 export const DB = {
+    ONLINE_USERS: '/onlineUsers',
     WELLBEING_GOALS: '/wellbeing-goals',
     WEIGHT_TRAINING_EXERCISES: '/weight-training-exercises',
     WEIGHT_TRAINING_LIFTS: '/weight-training-lifts',
@@ -213,6 +214,7 @@ export const NAVIGATION = {
     BMICALCULATOR: '/bmicalculator',
     MANAGE_WELLBEING_GOALS: '/managewellbeinggoals',
     MANAGE_WEIGHT_TRAININGS: '/manageweighttraninings',
+    SUPERADMIN_ONLINE_USERS: '/superadmin/online-users',
     CAR: '/car',
     DRINK: '/drink',
     DRINKINGPRODUCT: '/drinkingproduct',

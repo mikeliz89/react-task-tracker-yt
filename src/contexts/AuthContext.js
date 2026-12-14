@@ -19,6 +19,8 @@ export const AuthProvider = ({ children }) => {
 
     //states
     const [loading, setLoading] = useState(true);
+    const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+    const [adminClaimsLoading, setAdminClaimsLoading] = useState(false);
 
     function signup(email, password) {
         return createUserWithEmailAndPassword(auth, email, password)
@@ -39,15 +41,46 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         const unsubscribe = auth.onAuthStateChanged(user => {
             setCurrentUser(user)
+            setAdminClaimsLoading(Boolean(user))
             setLoading(false)
         })
 
         return unsubscribe;
     }, [])
 
+    useEffect(() => {
+        let isActive = true;
+
+        if (!currentUser) {
+            setIsSuperAdmin(false);
+            setAdminClaimsLoading(false);
+            return undefined;
+        }
+
+        setIsSuperAdmin(false);
+        setAdminClaimsLoading(true);
+        currentUser.getIdTokenResult(true)
+            .then(({ claims }) => {
+                if (isActive) setIsSuperAdmin(claims.superadmin === true);
+            })
+            .catch((error) => {
+                console.warn('Unable to load superadmin claim', error);
+                if (isActive) setIsSuperAdmin(false);
+            })
+            .finally(() => {
+                if (isActive) setAdminClaimsLoading(false);
+            });
+
+        return () => {
+            isActive = false;
+        };
+    }, [currentUser]);
+
     //expose functions to others to see
     const value = {
         currentUser,
+        isSuperAdmin,
+        adminClaimsLoading,
         login,
         signup,
         logout,

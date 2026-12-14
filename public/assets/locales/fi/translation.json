@@ -378,6 +378,17 @@
         "title_walking": "Kävely",
         "title_skiing": "Hiihto"
     },
+    "superadmin": {
+        "title": "Paikalla olevat käyttäjät",
+        "online_users": "Paikalla olevat käyttäjät",
+        "no_online_users": "Ei paikalla olevia käyttäjiä",
+        "user": "Käyttäjä",
+        "email": "Sähköposti",
+        "connected_since": "Kirjautunut paikalle",
+        "sessions": "Aktiivisia yhteyksiä",
+        "load_failed": "Paikalla olevien käyttäjien lataaminen epäonnistui",
+        "development_preview": "Kehitysesikatselu: nämä ovat esimerkkikäyttäjiä, eivät oikeita online-tietoja."
+    },
     "weighttrainings": {
         "title": "Painoharjoittelu",
         "download_csv": "Lataa CSV",

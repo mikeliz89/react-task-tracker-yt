@@ -17,6 +17,7 @@ import './App.css';
 
 import Footer from './components/Site/Footer';
 import Header from './components/Site/Header';
+import OnlinePresence from './components/Site/OnlinePresence';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProfileSettingsProvider } from './contexts/ProfileSettingsContext';
 import { useTheme } from './contexts/ThemeContext';
@@ -39,6 +40,7 @@ function App() {
     <Container id={theme} lang={language}>
       <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AuthProvider>
+          <OnlinePresence />
           <ProfileSettingsProvider>
             <div className='app-shell'>
               <section className='app-shell-header'>

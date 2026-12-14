@@ -72,10 +72,13 @@ import WeightHistory from '../components/BmiCalculator/WeightHistory';
 import ManageWellbeingGoals from '../components/WellbeingGoals/ManageWellbeingGoals';
 import ManageWeightTrainings from '../components/WeightTrainings/ManageWeightTrainings';
 import HousingHome from '../components/Housing/HousingHome';
+import OnlineUsers from '../components/SuperAdmin/OnlineUsers';
+import SuperAdminRoute from './SuperAdminRoute';
 
 const AppRoutes = () => (
   <Routes>
     <Route exact path='/' element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+    <Route path={NAVIGATION.SUPERADMIN_ONLINE_USERS} element={<SuperAdminRoute><OnlineUsers /></SuperAdminRoute>} />
     <Route path={NAVIGATION.ABOUT} element={<About />} />
     {/* Login */}
     <Route path={NAVIGATION.SIGNUP} element={<Signup />} />

@@ -365,6 +365,17 @@
     "no_movements_to_show": "No movements",
     "please_add_exercise_name": "Please provide a name for the exercise"
   },
+  "superadmin": {
+    "title": "Online users",
+    "online_users": "Online users",
+    "no_online_users": "No users are online",
+    "user": "User",
+    "email": "Email",
+    "connected_since": "Online since",
+    "sessions": "Active sessions",
+    "load_failed": "Could not load online users",
+    "development_preview": "Development preview: these are sample users, not live online data."
+  },
   "weighttrainings": {
     "title": "Weight training",
     "download_csv": "Download CSV",
