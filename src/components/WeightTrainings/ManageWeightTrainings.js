@@ -8,6 +8,7 @@ import GoBackButton from '../Buttons/GoBackButton';
 import LocalizedDatePicker from '../Common/LocalizedDatePicker';
 import PageContentWrapper from '../Site/PageContentWrapper';
 import PageTitle from '../Site/PageTitle';
+import WeightTrainingChart from './WeightTrainingChart';
 
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -127,22 +128,25 @@ function MovementCard({ movement, t, tCommon }) {
                 {sortedLifts.length === 0 ? (
                     <p className='mb-0 text-muted'>{t('no_lifts')}</p>
                 ) : (
-                    <ul className='list-group weight-training-lift-list'>
-                        {sortedLifts.map((lift) => (
-                            <li key={lift.id} className='list-group-item d-flex justify-content-between align-items-center'>
-                                <span>{lift.weight} kg - {new Intl.DateTimeFormat(i18n.language).format(new Date(`${lift.date}T00:00:00`))}</span>
-                                <Button
-                                    className='btn btn-outline-danger btn-sm'
-                                    iconName={ICONS.DELETE}
-                                    title={tCommon('buttons.button_delete')}
-                                    onClick={() => {
-                                        if (window.confirm(tCommon('confirm.areyousure'))) deleteLift(lift.id);
-                                    }}
-                                    disableStyle={true}
-                                />
-                            </li>
-                        ))}
-                    </ul>
+                    <>
+                        <ul className='list-group weight-training-lift-list'>
+                            {sortedLifts.map((lift) => (
+                                <li key={lift.id} className='list-group-item d-flex justify-content-between align-items-center'>
+                                    <span>{lift.weight} kg - {new Intl.DateTimeFormat(i18n.language).format(new Date(`${lift.date}T00:00:00`))}</span>
+                                    <Button
+                                        className='btn btn-outline-danger btn-sm'
+                                        iconName={ICONS.DELETE}
+                                        title={tCommon('buttons.button_delete')}
+                                        onClick={() => {
+                                            if (window.confirm(tCommon('confirm.areyousure'))) deleteLift(lift.id);
+                                        }}
+                                        disableStyle={true}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                        <WeightTrainingChart lifts={sortedLifts} />
+                    </>
                 )}
             </Card.Body>
         </Card>
