@@ -44,17 +44,17 @@ function MovementCard({ movement, t, tCommon, onLiftsChange }) {
     useEffect(() => {
         if (!currentUser?.uid) {
             setLifts([]);
-            onLiftsChange(movement.id, []);
+            onLiftsChange(movement.id, [], false);
             return undefined;
         }
 
         const unsubscribe = subscribeToFirebaseChildAsArray(DB.WEIGHT_TRAINING_LIFTS, movement.id, (items) => {
             setLifts(items);
-            onLiftsChange(movement.id, items);
+            onLiftsChange(movement.id, items, true);
         });
         return () => {
             unsubscribe();
-            onLiftsChange(movement.id, []);
+            onLiftsChange(movement.id, [], false);
         };
     }, [currentUser?.uid, movement.id, onLiftsChange]);
 
@@ -177,29 +177,43 @@ export default function ManageWeightTrainings() {
     const { currentUser } = useAuth();
     const [movements, setMovements] = useState([]);
     const [liftsByMovement, setLiftsByMovement] = useState({});
+    const [loadedLiftLists, setLoadedLiftLists] = useState({});
     const [movementName, setMovementName] = useState('');
     const [loading, setLoading] = useState(true);
     const { message, showMessage, error, showError, clearMessages, showSuccess, showFailure } = useAlert();
 
-    const updateMovementLifts = useCallback((movementId, items) => {
+    const updateMovementLifts = useCallback((movementId, items, isLoaded) => {
         setLiftsByMovement((current) => {
             const next = { ...current };
-            if (items.length === 0) {
+            if (!isLoaded) {
                 delete next[movementId];
             } else {
                 next[movementId] = items;
             }
             return next;
         });
+        setLoadedLiftLists((current) => {
+            const next = { ...current };
+            if (isLoaded) next[movementId] = true;
+            else delete next[movementId];
+            return next;
+        });
     }, []);
+
+    const hasLiftRows = movements.some((movement) => (liftsByMovement[movement.id] || []).length > 0);
+    const isCsvReady = movements.length > 0
+        && movements.every((movement) => loadedLiftLists[movement.id])
+        && hasLiftRows;
 
     const downloadCsv = () => {
         const rows = movements.flatMap((movement) => (
-            (liftsByMovement[movement.id] || []).map((lift) => [
-                movement.name,
-                Number(lift.weight).toLocaleString('fi-FI', { useGrouping: false, maximumFractionDigits: 2 }),
-                formatCsvDate(lift.date)
-            ])
+            [...(liftsByMovement[movement.id] || [])]
+                .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+                .map((lift) => [
+                    movement.name,
+                    Number(lift.weight).toLocaleString('fi-FI', { useGrouping: false, maximumFractionDigits: 2 }),
+                    formatCsvDate(lift.date)
+                ])
         ));
         const csvRows = [
             [t('csv_movement_name'), t('csv_max_weight'), t('csv_date')],
@@ -214,7 +228,7 @@ export default function ManageWeightTrainings() {
         document.body.appendChild(link);
         link.click();
         link.remove();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     useEffect(() => {
@@ -258,7 +272,7 @@ export default function ManageWeightTrainings() {
             <PageTitle title={t('title')} iconName={ICONS.DUMBBELL} />
             <Row className='mb-3'><ButtonGroup>
                 <GoBackButton />
-                <Button type='button' className='btn btn-outline-primary' text={t('download_csv')} onClick={downloadCsv} disabled={Object.values(liftsByMovement).every((items) => items.length === 0)} disableStyle={true} />
+                <Button type='button' className='btn btn-outline-primary' text={t('download_csv')} onClick={downloadCsv} disabled={!isCsvReady} disableStyle={true} />
             </ButtonGroup></Row>
             <Alert message={message} showMessage={showMessage} error={error} showError={showError} onClose={clearMessages} />
             <Form onSubmit={addMovement} className='mb-4 weight-training-movement-form'>
