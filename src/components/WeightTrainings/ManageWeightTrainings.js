@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import Alert from '../Alert';
 import Button from '../Buttons/Button';
 import GoBackButton from '../Buttons/GoBackButton';
+import LocalizedDatePicker from '../Common/LocalizedDatePicker';
 import PageContentWrapper from '../Site/PageContentWrapper';
 import PageTitle from '../Site/PageTitle';
 
@@ -106,12 +107,17 @@ function MovementCard({ movement, t, tCommon }) {
                 <Form onSubmit={addLift} className='mb-3'>
                     <Row className='align-items-end'>
                         <Col sm={4} className='mb-2'>
-                            <Form.Label>{t('max_weight')} (kg)</Form.Label>
-                            <Form.Control type='number' min='0.1' step='0.1' value={weight} onChange={(event) => setWeight(event.target.value)} required />
+                            <Form.Label htmlFor={`weight-training-weight-${movement.id}`}>{t('max_weight')} (kg)</Form.Label>
+                            <Form.Control id={`weight-training-weight-${movement.id}`} type='number' min='0.1' step='0.1' value={weight} onChange={(event) => setWeight(event.target.value)} required />
                         </Col>
                         <Col sm={4} className='mb-2'>
-                            <Form.Label>{t('date')}</Form.Label>
-                            <Form.Control type='date' value={date} onChange={(event) => setDate(event.target.value)} required />
+                            <Form.Label htmlFor={`weight-training-date-${movement.id}`}>{t('date')}</Form.Label>
+                            <LocalizedDatePicker
+                                id={`weight-training-date-${movement.id}`}
+                                label={t('date')}
+                                value={date}
+                                onChange={setDate}
+                            />
                         </Col>
                         <Col sm={4} className='mb-2'>
                             <Button type='submit' className='btn btn-primary' text={t('add_lift')} disableStyle={true} />
@@ -196,8 +202,8 @@ export default function ManageWeightTrainings() {
             <Form onSubmit={addMovement} className='mb-4'>
                 <Row className='align-items-end'>
                     <Col sm={8} className='mb-2'>
-                        <Form.Label>{t('movement_name')}</Form.Label>
-                        <Form.Control type='text' value={movementName} onChange={(event) => setMovementName(event.target.value)} placeholder={t('movement_placeholder')} required />
+                        <Form.Label htmlFor='weight-training-movement-name'>{t('movement_name')}</Form.Label>
+                        <Form.Control id='weight-training-movement-name' type='text' value={movementName} onChange={(event) => setMovementName(event.target.value)} placeholder={t('movement_placeholder')} required />
                     </Col>
                     <Col sm={4} className='mb-2'>
                         <Button type='submit' className='btn btn-primary' text={t('add_movement')} disableStyle={true} />

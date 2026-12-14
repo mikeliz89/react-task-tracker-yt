@@ -179,6 +179,25 @@ header {
     font-weight: 400;
 }
 
+.localized-date-picker .input-group {
+    align-items: center;
+}
+
+.localized-date-picker .localized-date-picker-field,
+.localized-date-picker .localized-date-picker-toggle {
+    margin: 0;
+}
+
+.localized-date-picker-toggle {
+    height: calc(1.5em + 0.75rem + 2px);
+    min-height: calc(1.5em + 0.75rem + 2px);
+    max-height: calc(1.5em + 0.75rem + 2px);
+    align-self: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
+}
+
 .localized-date-calendar {
     position: absolute;
     z-index: 1080;

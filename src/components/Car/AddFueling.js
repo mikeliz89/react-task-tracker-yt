@@ -84,11 +84,11 @@ export default function AddFueling({ carId, ID, onClose, onSave, showLabels = tr
             <Form onSubmit={onSubmit}>
                 <Form.Group className="mb-3" controlId="addFuelingForm-CreatedDate">
                     {showLabels && <Form.Label>{t('created_date')}</Form.Label>}
-                    <Form.Control
-                        autoComplete="off"
-                        type='date'
+                    <LocalizedDatePicker
+                        id='addFuelingForm-CreatedDate'
+                        label={t('created_date')}
                         value={createdDateForInput}
-                        disabled
+                        disabled={true}
                     />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="addFuelingForm-FuelingDate">

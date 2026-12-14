@@ -56,7 +56,7 @@ export default function CarFueling({ carId, fuelingRow, onDelete }) {
             modalProps={{
                 modalTitle: t('modal_header_edit_fueling'),
                 modalBody: (
-                    < AddFueling
+                    <AddFueling
                         carId={carId}
                         ID={fuelingRow.id}
                         onClose={() => toggleShowEditFueling()

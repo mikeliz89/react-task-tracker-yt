@@ -18,7 +18,7 @@ const toDateValue = (date) => {
     return `${year}-${month}-${day}`;
 };
 
-export default function LocalizedDatePicker({ id, value, onChange, label, placeholder }) {
+export default function LocalizedDatePicker({ id, value, onChange, label, placeholder, disabled = false }) {
     const { t, i18n } = useTranslation(TRANSLATION.TRANSLATION, { keyPrefix: TRANSLATION.CAR });
     const locale = (i18n.resolvedLanguage || i18n.language || 'fi').startsWith('fi') ? 'fi-FI' : 'en-GB';
     const mondayFirst = locale === 'fi-FI';
@@ -87,20 +87,30 @@ export default function LocalizedDatePicker({ id, value, onChange, label, placeh
             }}
         >
             <div className='input-group'>
-                <button
+                <input
                     id={id}
-                    type='button'
-                    className={`form-control text-start localized-date-picker-field${selectedLabel ? '' : ' text-muted'}`}
+                    type='text'
+                    readOnly
+                    autoComplete='off'
+                    className='form-control localized-date-picker-field'
+                    disabled={disabled}
                     aria-label={label}
                     aria-haspopup='dialog'
                     aria-expanded={isOpen}
+                    value={selectedLabel}
+                    placeholder={placeholder || label}
                     onClick={() => setIsOpen((open) => !open)}
-                >
-                    {selectedLabel || placeholder || label}
-                </button>
+                    onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            setIsOpen((open) => !open);
+                        }
+                    }}
+                />
                 <button
                     className='btn btn-outline-secondary localized-date-picker-toggle'
                     type='button'
+                    disabled={disabled}
                     aria-label={t('calendar_open')}
                     aria-expanded={isOpen}
                     onClick={() => setIsOpen((open) => !open)}
