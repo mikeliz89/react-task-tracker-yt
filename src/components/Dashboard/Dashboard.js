@@ -160,6 +160,14 @@ export default function Dashboard() {
             color: '#b37401',
             textcolor: COLORS.BLACK
         },
+        alcohols: {
+            link: NAVIGATION.MANAGE_DRINKINPRODUCTS,
+            imageName: 'alcohols.png',
+            text: t('alcohols'),
+            iconName: ICONS.GLASS_MARTINI,
+            color: '#f9a9d5',
+            textcolor: COLORS.BLACK
+        },
         drinks: {
             link: NAVIGATION.MANAGE_DRINKS,
             imageName: 'cocktail.jpg',
@@ -377,7 +385,10 @@ export default function Dashboard() {
                 },
                 {
                     title: t('section_drinks'),
-                    items: [dashboardItems.drinks]
+                    items: [
+                        dashboardItems.drinks,
+                        dashboardItems.alcohols
+                    ]
                 }
             ]
         },

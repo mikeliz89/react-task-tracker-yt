@@ -1,6 +1,7 @@
 {
     "dashboard": {
         "buttons": {
+            "alcohols": "Alcohols",
             "add_new": "Add new",
             "backpacking": "Backpacking",
             "bmi_calculator": "BMI Calculator",
