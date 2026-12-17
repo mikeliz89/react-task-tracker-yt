@@ -50,7 +50,7 @@ export default function Dashboard() {
         },
         reminders: {
             link: NAVIGATION.MANAGE_REMINDERS,
-            imageName: 'otherlists.png',
+            imageName: 'reminders.png',
             text: t('reminders'),
             iconName: ICONS.BELL,
             color: '#fcba03',
@@ -310,7 +310,7 @@ export default function Dashboard() {
                         dashboardItems.shoppinglists,
                         dashboardItems.tasklists,
                         dashboardItems.otherLists,
-                        dashboardItems.programming
+                        dashboardItems.reminders
                     ]
                 },
                 {
@@ -378,7 +378,11 @@ export default function Dashboard() {
             sections: [
                 {
                     title: t('section_outdoor_hobbies'),
-                    items: [dashboardItems.backpacking, dashboardItems.discGolf]
+                    items: [
+                        dashboardItems.backpacking,
+                        dashboardItems.discGolf,
+                        dashboardItems.programming
+                    ]
                 },
                 {
                     title: t('section_indoor_hobbies'),
@@ -417,7 +421,7 @@ export default function Dashboard() {
             sections: [
                 {
                     title: t('section_people_and_birthdays'),
-                    items: [dashboardItems.people, dashboardItems.reminders]
+                    items: [dashboardItems.people]
                 }
             ]
         }
