@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '../../contexts/AuthContext';
 import { subscribeToFirebase, updateToFirebase } from '../../datatier/datatier';
-import { DB, TRANSLATION } from '../../utils/Constants';
+import { DB, TRANSLATION, ICONS } from '../../utils/Constants';
 import Alert from '../Alert';
 import Button from '../Buttons/Button';
 import GoBackButton from '../Buttons/GoBackButton';
@@ -121,8 +121,10 @@ export default function HousingHome() {
 
     return (
         <PageContentWrapper>
+
+            <PageTitle title={t('title')} iconName={ICONS.HOME} />
+
             <GoBackButton />
-            <PageTitle title={t('title')} />
 
             <Alert
                 message={message}

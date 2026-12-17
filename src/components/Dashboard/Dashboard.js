@@ -145,6 +145,13 @@ export default function Dashboard() {
             color: '#ef7c1a',
             textcolor: COLORS.BLACK
         },
+        fooditems: {
+            link: NAVIGATION.MANAGE_FOODITEMS,
+            imageName: 'fooditems.png',
+            text: t('fooditems'),
+            olor: '#b37401',
+            textcolor: COLORS.BLACK
+        },
         recipes: {
             link: NAVIGATION.MANAGE_RECIPES,
             imageName: 'recipes.png',
@@ -363,7 +370,10 @@ export default function Dashboard() {
             sections: [
                 {
                     title: t('section_food'),
-                    items: [dashboardItems.recipes]
+                    items: [
+                        dashboardItems.recipes,
+                        dashboardItems.fooditems
+                    ]
                 },
                 {
                     title: t('section_drinks'),
