@@ -9,7 +9,7 @@ export default function FoundItems({ itemsToFind, nameField, onSelection, linked
   const showName = (item) => {
     //TODO: lisää alaviiva nameen siihen kohtaan missä hakuehto toteutui
     return item[nameField];
-}
+  }
 
   const setSelected = (item) => {
     const obj = { name: item[nameField], id: item.id };
@@ -42,6 +42,3 @@ FoundItems.propTypes = {
   onSelection: PropTypes.func,
   linkedName: PropTypes.string
 }
-
-
-

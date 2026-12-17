@@ -9,7 +9,7 @@ export default function EventBands({ bands, onDelete }) {
 
   //translation
   const { t } = useTranslation(TRANSLATION.TRANSLATION, { keyPrefix: TRANSLATION.MUSIC });
-const [sortedBands, setSortedBands] = useState([]);
+  const [sortedBands, setSortedBands] = useState([]);
 
   useEffect(() => {
     setSortedBands(bands || []);

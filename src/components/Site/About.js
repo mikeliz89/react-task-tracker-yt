@@ -8,6 +8,12 @@ import PageTitle from '../Site/PageTitle';
 
 const versionInfoList = [
     {
+       version: '3.0.0',
+       upgradedDate: '14.12.2026',
+        author: 'Miika Kontio',
+        description: 'Logo-uudistus, Painoharjoittelu-sivu, datepickerien kieleistys'
+    },
+    {
         version: '2.2.2',
         upgradedDate: '4.4.2026',
         author: 'Miika Kontio',
