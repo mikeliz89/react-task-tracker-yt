@@ -317,9 +317,10 @@ export default function Dashboard() {
                     title: t('section_mobility'),
                     items: [
                         dashboardItems.car,
-                        dashboardItems.finance,
                         dashboardItems.housing,
-                        dashboardItems.homeCare
+                        dashboardItems.homeCare,
+                        dashboardItems.people,
+                        dashboardItems.finance
                     ]
                 },
                 {
@@ -414,17 +415,6 @@ export default function Dashboard() {
                         dashboardItems.musicEvents,
                         dashboardItems.karaoke
                     ]
-                }
-            ]
-        },
-        {
-            key: 'reminders-and-events',
-            title: t('title_reminders_and_events'),
-            iconName: ICONS.BELL,
-            sections: [
-                {
-                    title: t('section_people_and_birthdays'),
-                    items: [dashboardItems.people]
                 }
             ]
         }
