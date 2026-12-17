@@ -5,6 +5,7 @@ import { onDisconnect, onValue, push, ref, remove, serverTimestamp, set } from '
 import { useAuth } from '../../contexts/AuthContext';
 import { db } from '../../firebase-config';
 import { DB } from '../../utils/Constants';
+import { registerOnlinePresence } from '../../utils/OnlinePresence';
 import { isOnlineUsersPreviewEnabled } from '../../utils/SuperAdminUtils';
 
 export default function OnlinePresence() {
@@ -19,34 +20,45 @@ export default function OnlinePresence() {
         const connectedRef = ref(db, '.info/connected');
         const userPresenceRef = ref(db, `${DB.ONLINE_USERS}/${uid}`);
         const connectionRef = push(userPresenceRef);
+        let setupPromise = Promise.resolve();
 
-        const unsubscribe = onValue(connectedRef, async (snapshot) => {
+        const unsubscribe = onValue(connectedRef, (snapshot) => {
             if (snapshot.val() !== true || !isActive) return;
 
-            try {
-                await onDisconnect(connectionRef).remove();
-                if (!isActive) return;
+            setupPromise = (async () => {
+                try {
+                    await onDisconnect(connectionRef).remove();
+                    if (!isActive) return;
 
-                await set(connectionRef, {
-                    uid,
-                    email: currentUser.email || '',
-                    displayName: currentUser.displayName || '',
-                    connectedAt: serverTimestamp()
-                });
-                hasWrittenPresence = true;
-            } catch (error) {
-                console.warn('Unable to update online presence', error);
-            }
+                    await set(connectionRef, {
+                        uid,
+                        email: currentUser.email || '',
+                        displayName: currentUser.displayName || '',
+                        connectedAt: serverTimestamp()
+                    });
+                    hasWrittenPresence = true;
+                } catch (error) {
+                    console.warn('Unable to update online presence', error);
+                }
+            })();
         });
 
-        return () => {
+        const cleanupPresence = async () => {
             isActive = false;
             unsubscribe();
+            await setupPromise;
             if (hasWrittenPresence) {
-                remove(connectionRef).catch((error) => {
-                    console.warn('Unable to remove online presence', error);
-                });
+                await remove(connectionRef);
             }
+        };
+
+        const unregisterPresence = registerOnlinePresence(uid, cleanupPresence);
+
+        return () => {
+            unregisterPresence();
+            cleanupPresence().catch((error) => {
+                console.warn('Unable to remove online presence', error);
+            });
         };
     }, [currentUser]);
 
