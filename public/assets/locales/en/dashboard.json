@@ -1,6 +1,7 @@
 {
     "dashboard": {
         "buttons": {
+            "alcohols": "Alcohols",
             "add_new": "Add new",
             "backpacking": "Backpacking",
             "bmi_calculator": "BMI Calculator",
@@ -16,6 +17,7 @@
             "games": "Games",
             "board_games": "Board Games",
             "finance": "Finance",
+            "fooditems": "Food items",
             "housing": "Housing",
             "links_list": "Links",
             "movies": "Movies",

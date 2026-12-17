@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { auth } from '../firebase-config';
 import { TRANSLATION } from '../utils/Constants';
+import { removeOnlinePresence } from '../utils/OnlinePresence';
 
 const AuthContext = createContext();
 
@@ -27,7 +28,16 @@ export const AuthProvider = ({ children }) => {
     }
 
     function logout() {
-        return signOut(auth);
+        return (async () => {
+            if (currentUser?.uid) {
+                try {
+                    await removeOnlinePresence(currentUser.uid);
+                } catch (error) {
+                    console.warn('Unable to remove online presence before logout', error);
+                }
+            }
+            return signOut(auth);
+        })();
     }
 
     function login(email, password) {

@@ -50,7 +50,7 @@ export default function Dashboard() {
         },
         reminders: {
             link: NAVIGATION.MANAGE_REMINDERS,
-            imageName: 'otherlists.png',
+            imageName: 'reminders.png',
             text: t('reminders'),
             iconName: ICONS.BELL,
             color: '#fcba03',
@@ -145,12 +145,27 @@ export default function Dashboard() {
             color: '#ef7c1a',
             textcolor: COLORS.BLACK
         },
+        fooditems: {
+            link: NAVIGATION.MANAGE_FOODITEMS,
+            imageName: 'fooditems.png',
+            text: t('fooditems'),
+            olor: '#b37401',
+            textcolor: COLORS.BLACK
+        },
         recipes: {
             link: NAVIGATION.MANAGE_RECIPES,
             imageName: 'recipes.png',
             text: t('recipes'),
             iconName: ICONS.UTENSILS,
             color: '#b37401',
+            textcolor: COLORS.BLACK
+        },
+        alcohols: {
+            link: NAVIGATION.MANAGE_DRINKINPRODUCTS,
+            imageName: 'alcohols.png',
+            text: t('alcohols'),
+            iconName: ICONS.GLASS_MARTINI,
+            color: '#f9a9d5',
             textcolor: COLORS.BLACK
         },
         drinks: {
@@ -310,16 +325,17 @@ export default function Dashboard() {
                         dashboardItems.shoppinglists,
                         dashboardItems.tasklists,
                         dashboardItems.otherLists,
-                        dashboardItems.programming
+                        dashboardItems.reminders
                     ]
                 },
                 {
                     title: t('section_mobility'),
                     items: [
                         dashboardItems.car,
-                        dashboardItems.finance,
                         dashboardItems.housing,
-                        dashboardItems.homeCare
+                        dashboardItems.homeCare,
+                        dashboardItems.people,
+                        dashboardItems.finance
                     ]
                 },
                 {
@@ -329,7 +345,6 @@ export default function Dashboard() {
                 {
                     title: t('section_lifestyle'),
                     items: [
-                        dashboardItems.reading,
                         dashboardItems.pets,
                         dashboardItems.travel,
                         dashboardItems.plantCare
@@ -363,11 +378,17 @@ export default function Dashboard() {
             sections: [
                 {
                     title: t('section_food'),
-                    items: [dashboardItems.recipes]
+                    items: [
+                        dashboardItems.recipes,
+                        dashboardItems.fooditems
+                    ]
                 },
                 {
                     title: t('section_drinks'),
-                    items: [dashboardItems.drinks]
+                    items: [
+                        dashboardItems.drinks,
+                        dashboardItems.alcohols
+                    ]
                 }
             ]
         },
@@ -378,11 +399,19 @@ export default function Dashboard() {
             sections: [
                 {
                     title: t('section_outdoor_hobbies'),
-                    items: [dashboardItems.backpacking, dashboardItems.discGolf]
+                    items: [
+                        dashboardItems.backpacking,
+                        dashboardItems.discGolf
+                    ]
                 },
                 {
                     title: t('section_indoor_hobbies'),
-                    items: [dashboardItems.darts, dashboardItems.crafts]
+                    items: [
+                        dashboardItems.darts,
+                        dashboardItems.crafts,
+                        dashboardItems.programming,
+                        dashboardItems.reading
+                    ]
                 }
             ]
         },
@@ -407,17 +436,6 @@ export default function Dashboard() {
                         dashboardItems.musicEvents,
                         dashboardItems.karaoke
                     ]
-                }
-            ]
-        },
-        {
-            key: 'reminders-and-events',
-            title: t('title_reminders_and_events'),
-            iconName: ICONS.BELL,
-            sections: [
-                {
-                    title: t('section_people_and_birthdays'),
-                    items: [dashboardItems.people, dashboardItems.reminders]
                 }
             ]
         }

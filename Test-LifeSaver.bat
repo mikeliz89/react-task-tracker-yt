@@ -1,8 +1,8 @@
 @echo off
 setlocal
 
-if not defined TEST_TASKTRACKER_INTERNAL (
-    start "" cmd /k "set TEST_TASKTRACKER_INTERNAL=1 && call ""%~f0"" %*"
+if not defined TEST_LIFESAVER_INTERNAL (
+    start "" cmd /k "set TEST_LIFESAVER_INTERNAL=1 && call ""%~f0"" %*"
     exit /b
 )
 

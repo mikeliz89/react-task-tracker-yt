@@ -14,7 +14,7 @@ Aja PowerShellissä projektin juuresta:
 
 ```powershell
 cd D:\projects\react-task-tracker-yt
-.\Migrate-TaskTracker.bat
+.\Migrate-LifeSaver.bat
 ```
 
 Erätiedosto käyttää `safe\backup.json`- ja `safe\email-to-uid.json`-tiedostoja sekä luo `safe\users.json`- ja `safe\unresolved.json`-tiedostot. Jos `safe\owner-overrides.json` on olemassa, se otetaan mukaan automaattisesti. Sama komento ilman erätiedostoa on:
@@ -50,7 +50,7 @@ Jos yksittäinen tietue kuuluu toiselle käyttäjälle, luo `safe\owner-override
 { "tasklists": { "old-list-id": "firebase-auth-uid" } }
 ```
 
-Aja `Migrate-TaskTracker.bat` uudelleen; se löytää override-tiedoston automaattisesti. Jos käytät suoraa `node`-komentoa, lisää `".\safe\owner-overrides.json"` viimeiseksi eli viidenneksi argumentiksi. Päätietueen omistaja määrää myös siihen liittyvien alitietueiden omistajan.
+Aja `Migrate-LifeSaver.bat` uudelleen; se löytää override-tiedoston automaattisesti. Jos käytät suoraa `node`-komentoa, lisää `".\safe\owner-overrides.json"` viimeiseksi eli viidenneksi argumentiksi. Päätietueen omistaja määrää myös siihen liittyvien alitietueiden omistajan.
 
 ## 4. Korvaa vanha juuritason data Firebasessa
 
