@@ -329,7 +329,6 @@ export default function Dashboard() {
                 {
                     title: t('section_lifestyle'),
                     items: [
-                        dashboardItems.reading,
                         dashboardItems.pets,
                         dashboardItems.travel,
                         dashboardItems.plantCare
@@ -380,13 +379,17 @@ export default function Dashboard() {
                     title: t('section_outdoor_hobbies'),
                     items: [
                         dashboardItems.backpacking,
-                        dashboardItems.discGolf,
-                        dashboardItems.programming
+                        dashboardItems.discGolf
                     ]
                 },
                 {
                     title: t('section_indoor_hobbies'),
-                    items: [dashboardItems.darts, dashboardItems.crafts]
+                    items: [
+                        dashboardItems.darts,
+                        dashboardItems.crafts,
+                        dashboardItems.programming,
+                        dashboardItems.reading
+                    ]
                 }
             ]
         },
