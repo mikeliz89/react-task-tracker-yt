@@ -25,6 +25,7 @@ import AddInfo from './AddInfo';
 import AddMaintenance from './AddMaintenance';
 import CarFuelings from './CarFuelings';
 import CarMaintenances from './CarMaintenances';
+import CarTirePressures from './CarTirePressures';
 import Icon from '../Icon';
 
 export default function CarDetails() {
@@ -278,6 +279,9 @@ export default function CarDetails() {
                         }
                     </>
                     {/* Maintenances End */}
+                </Tab>
+                <Tab eventKey="tirePressures" title={<><Icon name={ICONS.CAR} style={{ marginRight: 6 }} />{t('tire_pressures')}</>}>
+                    <CarTirePressures carId={selectedCarId} />
                 </Tab>
             </Tabs>
                 </>
