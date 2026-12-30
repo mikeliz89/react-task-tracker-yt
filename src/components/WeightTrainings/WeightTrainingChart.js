@@ -11,7 +11,7 @@ const getLocalDate = (value) => {
     return year && month && day ? new Date(year, month - 1, day) : new Date(value);
 };
 
-export default function WeightTrainingChart({ lifts }) {
+export default function WeightTrainingChart({ lifts, trainingType = 'max' }) {
     const { t, i18n } = useTranslation(TRANSLATION.TRANSLATION, { keyPrefix: 'weighttrainings' });
     const [isDateAsc, setIsDateAsc] = useState(true);
     const locale = i18n.resolvedLanguage || i18n.language;
@@ -54,11 +54,11 @@ export default function WeightTrainingChart({ lifts }) {
             />
             <ResponsiveContainer width='100%' height={280}>
                 <LineChart data={sortedData} margin={{ top: 12, right: 16, bottom: 8, left: 0 }}>
-                    <Line type='monotone' dataKey='weight' name={`${t('max_weight')} (kg)`} stroke='#8884d8' />
+                    <Line type='monotone' dataKey='weight' name={`${t(trainingType === 'set' ? 'set_weight' : 'max_weight')} (kg)`} stroke='#8884d8' />
                     <CartesianGrid stroke='#ccc' />
                     <XAxis dataKey='date' tickFormatter={formatDate} minTickGap={20} />
                     <YAxis type='number' domain={yAxisDomain} />
-                    <Tooltip labelFormatter={formatDate} formatter={(value) => [`${value} kg`, t('max_weight')]} />
+                    <Tooltip labelFormatter={formatDate} formatter={(value) => [`${value} kg`, t(trainingType === 'set' ? 'set_weight' : 'max_weight')]} />
                     <Legend />
                 </LineChart>
             </ResponsiveContainer>
