@@ -13,6 +13,7 @@ import CreateExercise from '../components/Exercises/CreateExercise';
 import CreateTrack from '../components/DiscGolf/CreateTrack';
 import CraftsHome from '../components/Crafts/CraftsHome';
 import Dashboard from '../components/Dashboard/Dashboard';
+import PdfMergeTool from '../components/PdfMerge/PdfMergeTool';
 import Demo from '../components/Demo/Demo';
 import DartsHome from '../components/Darts/DartsHome';
 import HomeCareHome from '../components/HomeCare/HomeCareHome';
@@ -175,6 +176,7 @@ const AppRoutes = () => (
     {/* Demo */}
     <Route path={NAVIGATION.DEMO} element={<PrivateRoute><Demo /></PrivateRoute>} />
     {/* Demo */}
+    <Route path={NAVIGATION.PDF_MERGE} element={<PrivateRoute><PdfMergeTool /></PrivateRoute>} />
     {/* Programming */}
     <Route path={NAVIGATION.MANAGE_PROGRAMMING} element={<PrivateRoute><ManageTaskLists listType={ListTypes.Programming} /></PrivateRoute>} />
     {/* Programming */}
