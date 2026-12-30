@@ -438,6 +438,17 @@ export default function Dashboard() {
                     ]
                 }
             ]
+        },
+        {
+            key: 'tools',
+            title: t('title_tools'),
+            iconName: ICONS.GEAR,
+            sections: [
+                {
+                    title: t('section_tools'),
+                    items: []
+                }
+            ]
         }
     ];
 
