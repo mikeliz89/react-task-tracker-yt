@@ -18,9 +18,9 @@ const toDateValue = (date) => {
     return `${year}-${month}-${day}`;
 };
 
-export default function LocalizedDatePicker({ id, value, onChange, label, placeholder, disabled = false }) {
+export default function LocalizedDatePicker({ id, value, onChange, label, placeholder, disabled = false, localeOverride }) {
     const { t, i18n } = useTranslation(TRANSLATION.TRANSLATION, { keyPrefix: TRANSLATION.CAR });
-    const locale = (i18n.resolvedLanguage || i18n.language || 'fi').startsWith('fi') ? 'fi-FI' : 'en-GB';
+    const locale = localeOverride || ((i18n.resolvedLanguage || i18n.language || 'fi').startsWith('fi') ? 'fi-FI' : 'en-GB');
     const mondayFirst = locale === 'fi-FI';
     const selectedDate = parseDate(value);
     const [isOpen, setIsOpen] = useState(false);

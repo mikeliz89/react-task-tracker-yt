@@ -9,6 +9,7 @@ import { TRANSLATION, DB, ICONS, VARIANTS } from '../../utils/Constants';
 import { getJsonAsDateTimeString, getCurrentDateAsJson } from "../../utils/DateTimeUtils";
 import Alert from "../Alert";
 import Button from '../Buttons/Button';
+import LocalizedDatePicker from '../Common/LocalizedDatePicker';
 import { useAlert } from "../Hooks/useAlert";
 import PageTitle from '../Site/PageTitle';
 
@@ -36,6 +37,8 @@ export default function AddInfo({ carId }) {
     const [modelName, setModelName] = useState('');
     const [modelYear, setModelYear] = useState(0);
     const [registerNumber, setRegisterNumber] = useState('');
+    const [purchaseDate, setPurchaseDate] = useState('');
+    const [purchaseMileage, setPurchaseMileage] = useState('');
     const [text, setText] = useState('');
     const [created, setCreated] = useState('');
     const [createdBy, setCreatedBy] = useState('');
@@ -67,6 +70,12 @@ export default function AddInfo({ carId }) {
             if (data != null) {
                 if (data["registerNumber"] !== undefined) {
                     setRegisterNumber(data["registerNumber"]);
+                }
+                if (data["purchaseDate"] !== undefined) {
+                    setPurchaseDate(data["purchaseDate"]);
+                }
+                if (data["purchaseMileage"] !== undefined) {
+                    setPurchaseMileage(data["purchaseMileage"]);
                 }
                 if (data["modelYear"] !== undefined) {
                     setModelYear(data["modelYear"]);
@@ -101,7 +110,7 @@ export default function AddInfo({ carId }) {
             clearMessages();
 
             const info = {
-                registerNumber, modelYear, text, created, createdBy
+                registerNumber, purchaseDate, purchaseMileage, modelYear, text, created, createdBy
             };
 
             updateInfo(info);
@@ -170,6 +179,24 @@ export default function AddInfo({ carId }) {
                     <Form.Label>{t('model_year')}</Form.Label>
                     <Form.Control type='number' placeholder={t('model_year')}
                         value={modelYear} onChange={(e) => setModelYear(e.target.value)} />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="addInfoForm-PurchaseDate">
+                    <Form.Label>{t('purchase_date')}</Form.Label>
+                    <LocalizedDatePicker
+                        id="addInfoForm-PurchaseDate"
+                        value={purchaseDate}
+                        onChange={setPurchaseDate}
+                    />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="addInfoForm-PurchaseMileage">
+                    <Form.Label>{t('purchase_mileage')}</Form.Label>
+                    <Form.Control
+                        type="number"
+                        min="0"
+                        step="1"
+                        value={purchaseMileage}
+                        onChange={(e) => setPurchaseMileage(e.target.value)}
+                    />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="addInfoForm-Text">
                     <Form.Label>{t('text')}</Form.Label>

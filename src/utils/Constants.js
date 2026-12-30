@@ -47,6 +47,8 @@ export const DB = {
     CARS: '/cars',
     CAR_FUELING: '/car-fueling',
     CAR_MAINTENANCE: '/car-maintenance',
+    CAR_TIRE_PRESSURES: '/car-tire-pressures',
+    CAR_INSPECTIONS: '/car-inspections',
     CAR_INFO: '/car-info',
     // disc golf
     DISC_GOLF_TRACKS: '/disc-golf-tracks',
