@@ -143,6 +143,8 @@
         "modal_header_edit_maintenance": "Muokkaa huoltoa",
         "modal_header_edit_fueling": "Muokkaa tankkausta",
         "model_year": "Vuosimalli",
+        "purchase_date": "Hankintapäivä",
+        "purchase_mileage": "Ajokilometrit hankintapäivänä (km)",
         "no_car_fuelings": "Ei tankkauksia",
         "no_car_maintenances": "Ei huoltoja",
         "price": "Tankattu euromäärä",

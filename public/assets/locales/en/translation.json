@@ -134,6 +134,8 @@
     "modal_header_add_fueling": "Add fueling",
     "modal_header_edit_maintenance": "Edit maintenance",
     "model_year": "Model year",
+    "purchase_date": "Purchase date",
+    "purchase_mileage": "Mileage on purchase date (km)",
     "no_car_fuelings": "No fuelings",
     "price": "Price",
     "purchase_location": "Location",
