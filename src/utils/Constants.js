@@ -210,6 +210,7 @@ export const ICONS = {
 
 export const NAVIGATION = {
     DEMO: '/Demo',
+    PDF_MERGE: '/pdf-merge',
     ABOUT: '/about',
     BMICALCULATOR: '/bmicalculator',
     MANAGE_WELLBEING_GOALS: '/managewellbeinggoals',

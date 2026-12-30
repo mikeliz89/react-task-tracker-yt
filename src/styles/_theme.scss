@@ -257,6 +257,17 @@
     background-color: #0c479f;
 }
 
+#dark .pdf-merge-file-list .list-group-item {
+    color: rgba(232, 240, 255, 0.94);
+    background-color: rgba(31, 42, 64, 0.92);
+    border-color: rgba(146, 174, 230, 0.28);
+}
+
+#dark .pdf-merge-dropzone-active {
+    background-color: rgba(52, 74, 112, 0.42);
+    border-color: rgba(130, 170, 240, 0.8) !important;
+}
+
 #dark .form-control,
 #dark select {
     background: #1f2a40;

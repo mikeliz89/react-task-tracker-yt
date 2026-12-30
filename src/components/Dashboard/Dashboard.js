@@ -310,6 +310,14 @@ export default function Dashboard() {
             iconName: ICONS.MUSIC,
             color: '#0cb058',
             textcolor: COLORS.BLACK
+        },
+        pdfMerge: {
+            link: NAVIGATION.PDF_MERGE,
+            imageName: 'PDF-tiedostojen-yhdistamiskuvake.png',
+            text: t('pdf_merge'),
+            iconName: ICONS.GEAR,
+            color: '#b84545',
+            textcolor: COLORS.WHITE
         }
     };
 
@@ -436,6 +444,17 @@ export default function Dashboard() {
                         dashboardItems.musicEvents,
                         dashboardItems.karaoke
                     ]
+                }
+            ]
+        },
+        {
+            key: 'tools',
+            title: t('title_tools'),
+            iconName: ICONS.GEAR,
+            sections: [
+                {
+                    title: t('section_tools'),
+                    items: [dashboardItems.pdfMerge]
                 }
             ]
         }
